@@ -1,20 +1,35 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
-  </ion-toolbar>
-</ion-header>
-
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
-
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+<div class="home-bg">
+  <div class="home-container">
+    <div class="flex items-center justify-between">
+      <!-- User Info -->
+      <div class="user-info">
+        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User Avatar" class="user-avatar" />
+        <div>
+          <div class="user-greeting">Good to see you!</div>
+          <div class="user-name">William Abram</div>
+        </div>
+      </div>
+      <!-- Logout Button -->
+      <a href="/login" class="logout-btn" title="Logout">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a2 2 0 01-2 2H7a2 2 0 01-2-2V7a2 2 0 012-2h4a2 2 0 012 2v1" />
+        </svg>
+      </a>
+    </div>
+    <!-- Product Carousel -->
+    <div #carousel class="carousel-outer">
+      <div class="carousel-inner">
+        <button *ngFor="let product of products" (click)="goToDetail(product.id)" type="button" class="product-card">
+          <div class="product-img">
+            <img *ngIf="product.thumbnail" [src]="product.thumbnail" [alt]="product.title" class="object-cover w-full h-full" />
+            <span *ngIf="!product.thumbnail" class="text-gray-400">No Image</span>
+          </div>
+          <div class="w-full text-center">
+            <div class="product-title">{{ product.title }}</div>
+            <div class="product-price">${{ product.price }}</div>
+          </div>
+        </button>
+      </div>
+    </div>
   </div>
-</ion-content>
+</div>

@@ -1,0 +1,35 @@
+<div class="min-h-screen flex items-center justify-center bg-white">
+  <form class="w-full max-w-xs space-y-6" (submit)="onLogin($event)">
+    <div class="mb-2">
+      <h2 class="text-2xl font-semibold text-black">Login</h2>
+    </div>
+    <!-- <div *ngIf="loginError" class="text-red-500 text-sm mb-2">{{ loginError }}</div> -->
+    <!-- Username/Email Field -->
+    <div class="pt-1">
+      <div class="flex items-center justify-between mb-1">
+        <label for="email" class="text-black font-semibold text-sm">Username</label>
+        <span *ngIf="usernameError" class="text-red-500 text-xs ml-2">username is wrong</span>
+      </div>
+      <input type="text" id="email" placeholder="Username/Email" autocomplete="username" [(ngModel)]="username" name="username" class="w-full border-0 border-b focus:outline-none py-2 text-[#1e1e1e] placeholder-gray-300 bg-white" [ngClass]="usernameError ? 'border-red-500 focus:border-red-500' : 'border-gray-400 focus:border-black'" style="background-color: white !important;" />
+    </div>
+    <!-- Password Field -->
+    <div class="pt-1">
+      <div class="flex items-center justify-between mb-1">
+        <label for="password" class="text-black font-semibold text-sm">Password</label>
+        <span *ngIf="passwordError" class="text-red-500 text-xs ml-2">password is wrong</span>
+      </div>
+      <input type="password" id="password" placeholder="Password" autocomplete="current-password" [(ngModel)]="password" name="password" class="w-full border-0 border-b focus:outline-none py-2 text-[#1e1e1e] placeholder-gray-300 bg-white" [ngClass]="passwordError ? 'border-red-500 focus:border-red-500' : 'border-gray-400 focus:border-black'" style="background-color: white !important;" />
+    </div>
+    <button type="submit" [disabled]="!username || !password" class="w-full bg-[#1e1e1e] text-white py-3 rounded-lg font-semibold text-lg mt-4 disabled:opacity-50 disabled:cursor-not-allowed transform transition-transform duration-150 hover:scale-105 active:scale-95">Login</button>
+  </form>
+</div>
+<style>
+input:-webkit-autofill,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #fff inset !important;
+  box-shadow: 0 0 0 1000px #fff inset !important;
+  -webkit-text-fill-color: #1e1e1e !important;
+}
+</style> 

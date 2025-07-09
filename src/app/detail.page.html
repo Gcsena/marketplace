@@ -1,0 +1,24 @@
+<div class="detail-bg">
+  <!-- Back Button -->
+  <a href="/home" class="detail-back-btn" title="Back to Home">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+    </svg>
+  </a>
+  <ng-container *ngIf="product; else loading">
+    <div class="detail-card">
+      <img [src]="product?.thumbnail" [alt]="product?.title" class="detail-img" />
+      <div class="w-full">
+        <h2 class="detail-title">{{ product?.title }}</h2>
+        <div class="detail-price">${{ product?.price }}</div>
+        <p class="detail-desc">{{ product?.description }}</p>
+        <div class="detail-meta">In Stock: {{ product?.stock }}</div>
+        <div class="detail-meta">Brand: {{ product?.brand }}</div>
+        <div class="detail-meta">Category: {{ product?.category }}</div>
+      </div>
+    </div>
+  </ng-container>
+  <ng-template #loading>
+    <div class="text-gray-400">Loading product...</div>
+  </ng-template>
+</div> 

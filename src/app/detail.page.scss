@@ -1,0 +1,71 @@
+.detail-bg {
+  background-color: #f9fafb;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.detail-back-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: #1e1e1e;
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s;
+  z-index: 20;
+}
+.detail-back-btn:hover, .detail-back-btn:active {
+  transform: scale(1.05);
+}
+
+.detail-card {
+  padding: 1rem;
+  background: #fff;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 24px 0 rgba(30, 30, 30, 0.08);
+  max-width: 24rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 1rem;
+}
+
+.detail-img {
+  width: 10rem;
+  height: 10rem;
+  object-fit: cover;
+  border-radius: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.detail-title {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: #111827;
+  margin-bottom: 0.25rem;
+}
+
+.detail-price {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #ec4899;
+  margin-bottom: 0.5rem;
+}
+
+.detail-desc {
+  color: #6b7280;
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+
+.detail-meta {
+  font-size: 0.75rem;
+  color: #6b7280;
+  margin-bottom: 0.25rem;
+} 
